@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartcoin BOT - Import Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Theme script immediately to avoid rendering flash -->
+    <script src="theme.js"></script>
+</head>
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="https://framerusercontent.com/images/csl8apTjCrYTK5Qi20a4osUIHw.png?scale-down-to=512&width=768&height=375" alt="Smartcoin Logo" class="brand-logo smartcoin-logo">
+            <span class="brand-divider">/</span>
+            <img src="https://www.ikontel.com/assets/img/logo/iKonTel-logo.png" alt="iKonTel Logo" class="brand-logo ikontel-logo">
+            <div class="logo-text">
+                <h1>SMARTCOIN BOT</h1>
+                <span>INTERNAL IMPORT PORTAL</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="btn btn-text">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="upload.html" class="btn btn-secondary active" id="nav-upload-btn">
+                <i data-lucide="upload-cloud"></i> Upload Portal
+            </a>
+            <button class="btn btn-secondary" id="nav-logout-btn">
+                <i data-lucide="log-out"></i> Log Out
+            </button>
+            <!-- Theme Toggle Button -->
+            <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace (Guarded by JS authentication gate) -->
+    <main class="dashboard-wrapper" style="max-width: 1000px; margin-top: 20px;">
+        
+        <!-- Info Header -->
+        <div class="glass-panel info-banner">
+            <div class="info-banner-left">
+                <h2>Upload Dialer Log Sheets</h2>
+                <p>Import new Microsoft Excel spreadsheet logs (`.xlsx` or `.xls`) to refresh the dashboard reports.</p>
+            </div>
+        </div>
+
+        <!-- Import Form Workspace Card -->
+        <div class="glass-panel upload-card">
+            
+            <!-- File Dropzone -->
+            <div class="upload-zone" id="dropzone">
+                <div class="upload-icon">
+                    <i data-lucide="file-spreadsheet"></i>
+                </div>
+                <div class="upload-text">
+                    <h3>Drag & drop your Excel file here</h3>
+                    <p>or click to browse local files from your computer</p>
+                </div>
+                <input type="file" id="file-input" accept=".xlsx, .xls" style="display: none;">
+            </div>
+
+            <!-- Import Progress Loader -->
+            <div class="upload-progress-container" id="progress-container">
+                <div class="progress-info">
+                    <span id="progress-status">Reading spreadsheet contents...</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Success Summary Dashboard (Shown post-import) -->
+            <div id="upload-success-panel" style="display: none; margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--color-success); margin-bottom: 20px;">
+                    <i data-lucide="check-circle" style="width: 32px; height: 32px;"></i>
+                    <h2 style="font-weight: 700;">Data Imported Successfully!</h2>
+                </div>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 30px auto; font-size: 0.95rem;">
+                    The client-side browser database (IndexedDB) has been successfully updated with the contents of your spreadsheet. Customers will now see this updated dataset on the dashboard.
+                </p>
+
+                <!-- Stats boxes -->
+                <div class="stats-summary">
+                    <div class="stat-box">
+                        <div class="stat-label">TOTAL RECORDS IMPORTED</div>
+                        <div class="stat-value" id="stat-total-records">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">CALL SUCCESS / FAIL</div>
+                        <div class="stat-value" id="stat-success-fail" style="font-size: 1.25rem; margin-top: 8px;">0 / 0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">PTP RECORDS FOUND</div>
+                        <div class="stat-value" id="stat-payments" style="color: #a5b4fc;">0</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+                    <a href="index.html" class="btn btn-primary">
+                        <i data-lucide="layout-dashboard"></i> View Dashboard Analytics
+                    </a>
+                    <button class="btn btn-secondary" id="btn-upload-another">
+                        <i data-lucide="refresh-ccw"></i> Upload Another File
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- System Maintenance Options Panel -->
+        <div class="glass-panel" style="padding: 24px; display: flex; justify-content: space-between; align-items: center; border-color: rgba(239, 68, 68, 0.15);">
+            <div>
+                <h4 style="font-weight: 700; color: #fca5a5; margin-bottom: 4px;">System Operations</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">Need to restore the default dataset? Click the button to re-fetch the original logs.</p>
+            </div>
+            <div>
+                <button class="btn btn-secondary" id="btn-restore-default" style="border-color: rgba(239, 68, 68, 0.2); color: #fca5a5;">
+                    <i data-lucide="rotate-ccw"></i> Restore Original Log File
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="db.js"></script>
+    <script src="upload.js"></script>
+</body>
+</html>

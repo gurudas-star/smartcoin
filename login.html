@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartcoin BOT - Administrative Login</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Theme script immediately to avoid rendering flash -->
+    <script src="theme.js"></script>
+</head>
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="https://framerusercontent.com/images/csl8apTjCrYTK5Qi20a4osUIHw.png?scale-down-to=512&width=768&height=375" alt="Smartcoin Logo" class="brand-logo smartcoin-logo">
+            <span class="brand-divider">/</span>
+            <img src="https://www.ikontel.com/assets/img/logo/iKonTel-logo.png" alt="iKonTel Logo" class="brand-logo ikontel-logo">
+            <div class="logo-text">
+                <h1>SMARTCOIN BOT</h1>
+                <span>PORTAL AUTHENTICATION</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="btn btn-text">
+                <i data-lucide="arrow-left"></i> Back to Dashboard
+            </a>
+            <!-- Theme Toggle Button -->
+            <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Centered Login Workspace -->
+    <main style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 120px); padding: 20px;">
+        
+        <div class="glass-panel lock-card" style="width: 440px;">
+            <div class="lock-icon" style="background: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.2); color: var(--color-primary);">
+                <i data-lucide="user-check"></i>
+            </div>
+            <div class="lock-title">Portal Login</div>
+            <p>Access to log uploads and system features is restricted. Sign in below as a Team Member or Client to access your portal.</p>
+            
+            <div class="password-input-group">
+                <label for="login-username" class="date-filter-label">Username</label>
+                <input type="text" id="login-username" class="input-field" placeholder="Enter username..." style="width: 100%; margin-bottom: 16px;">
+                
+                <label for="login-password" class="date-filter-label">Password</label>
+                <input type="password" id="login-password" class="input-field" placeholder="Enter password..." style="width: 100%;">
+                
+                <div class="error-txt" id="login-error-msg" style="margin-top: 8px;"></div>
+            </div>
+            
+            <button class="btn btn-primary" id="btn-submit-login" style="width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem;">
+                <i data-lucide="log-in"></i> Sign In to Portal
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Scripts Libraries -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="login.js"></script>
+</body>
+</html>
